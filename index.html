@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <script>
+      // v2.3: jasny motyw jest domyślny dla wszystkich po aktualizacji.
+      // Stare klucze motywu (ztm_setting_theme*) ignorujemy i usuwamy;
+      // ciemny motyw wraca tylko, gdy użytkownik świadomie włączy go
+      // w ustawieniach v2.3 (nowy klucz ztm_setting_theme_v23).
+      try {
+        var legacyThemeKeys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var key = localStorage.key(i);
+          if (
+            key &&
+            key !== 'ztm_setting_theme_v23' &&
+            (key === 'ztm_setting_theme' || key.indexOf('ztm_setting_theme_') === 0)
+          ) {
+            legacyThemeKeys.push(key);
+          }
+        }
+        legacyThemeKeys.forEach(function (key) {
+          localStorage.removeItem(key);
+        });
+        if (localStorage.getItem('ztm_setting_theme_v23') !== 'dark') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('light-theme');
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>ZTM Kilometrowiec &amp; Raport Dzienny</title>
+    <meta name="description" content="Rejestruj dzisiejsze przejazdy komunikacją miejską ZTM, zliczaj przejechane kilometry i generuj estetyczne podsumowanie dnia w formacie JPEG." />
+    <meta property="og:title" content="ZTM Kilometrowiec &amp; Raport Dzienny" />
+    <meta property="og:description" content="Rejestruj dzisiejsze przejazdy komunikacją miejską ZTM, zliczaj przejechane kilometry i generuj estetyczne podsumowanie dnia w formacie JPEG." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f6f6f4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ZTM Raport" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <style>html,body{color:#1c1c1e;background-color:#f6f6f4;margin:0;padding:0;overscroll-behavior:none!important;overscroll-behavior-y:none!important;-webkit-overscroll-behavior:none!important}html:not(.light-theme),html:not(.light-theme) body{color:#f4f4f5;background-color:#09090b}</style>
+    <script type="module" crossorigin src="./assets/index-C6tphkM0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNJ_C4eV.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
